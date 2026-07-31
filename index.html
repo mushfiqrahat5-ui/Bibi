@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For My Most Special Girl 💙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(ellipse at bottom, #0f1c2e 0%, #050a12 100%);
+      min-height: 100vh;
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+      padding: 20px 12px;
+    }
+
+    .stars {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 1;
+    }
+
+    .star {
+      position: absolute; background: #ffffff; border-radius: 50%; opacity: 0.8;
+      animation: twinkle linear infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    .music-btn {
+      position: fixed; top: 18px; right: 18px; z-index: 100;
+      background: rgba(0, 150, 255, 0.2); border: 1px solid rgba(0, 180, 255, 0.4);
+      color: #fff; padding: 8px 16px; border-radius: 30px; cursor: pointer;
+      backdrop-filter: blur(10px); font-size: 13px; font-weight: 500;
+      display: flex; align-items: center; gap: 6px;
+      box-shadow: 0 4px 15px rgba(0, 150, 255, 0.25);
+    }
+
+    .glass-container {
+      position: relative; z-index: 10;
+      background: rgba(13, 25, 45, 0.85);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 50px rgba(0, 120, 255, 0.2);
+      border-radius: 28px; width: 100%; max-width: 460px;
+      padding: 30px 22px; text-align: center;
+    }
+
+    .view-section { display: flex; flex-direction: column; align-items: center; animation: fadeIn 0.6s ease-in-out; }
+    .hidden { display: none !important; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .main-title { font-size: 26px; font-weight: 700; color: #ffffff; margin-bottom: 12px; text-shadow: 0 0 12px rgba(0, 150, 255, 0.6); }
+    .section-title { font-size: 22px; font-weight: 600; color: #64b5f6; margin-bottom: 18px; }
+    .subtitle-large { font-size: 16px; color: #d1e8ff; line-height: 1.6; margin: 25px 0; font-style: italic; }
+
+    .progress-bar-container { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; margin-top: 20px; overflow: hidden; }
+    .progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #0088ff, #00c6ff); transition: width 0.1s linear; }
+
+    .gift-box { margin: 20px 0; cursor: pointer; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .gift-emoji { font-size: 85px; filter: drop-shadow(0 0 20px rgba(0, 150, 255, 0.8)); }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #0088ff, #0055ff); color: #ffffff;
+      border: none; padding: 14px 30px; font-size: 16px; font-weight: 600;
+      border-radius: 50px; cursor: pointer; box-shadow: 0 8px 25px rgba(0, 110, 255, 0.5);
+      width: 100%; max-width: 320px;
+    }
+
+    .glow-btn { background: linear-gradient(135deg, #00c6ff, #0072ff) !important; animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+
+    .image-frame {
+      width: 100%; height: 310px; border-radius: 20px; overflow: hidden;
+      border: 2px solid rgba(0, 150, 255, 0.35); background: #08111e;
+      display: flex; justify-content: center; align-items: center;
+    }
+
+    .image-frame img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s ease; }
+
+    .caption-card {
+      margin-top: 16px; min-height: 80px; width: 100%; display: flex;
+      align-items: center; justify-content: center; padding: 16px 20px;
+      background: rgba(0, 150, 255, 0.08); border-radius: 16px; border: 1px solid rgba(0, 150, 255, 0.2);
+    }
+
+    .caption-text { font-size: 15px; color: #e3f2fd; line-height: 1.7; white-space: pre-wrap; text-align: center; }
+
+    .slider-controls { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 20px; }
+    .nav-btn { background: rgba(0, 150, 255, 0.2); color: #ffffff; border: 1px solid rgba(0, 150, 255, 0.4); padding: 10px 22px; border-radius: 25px; cursor: pointer; font-weight: 600; }
+    .counter-text { font-size: 14px; color: #90caf9; font-weight: 600; }
+
+    .letter-header { font-size: 20px; color: #64b5f6; margin-bottom: 15px; }
+    .letter-content { text-align: left; color: #d1e8ff; font-size: 14.5px; line-height: 1.7; max-height: 380px; overflow-y: auto; padding-right: 8px; margin-bottom: 20px; }
+    .letter-content p { margin-bottom: 14px; }
+    .salutation { font-weight: 600; color: #fff; }
+    .quote-block { background: rgba(0, 150, 255, 0.08); padding: 10px 14px; border-left: 3px solid #0088ff; border-radius: 6px; }
+    .valediction, .signature { font-weight: 600; color: #64b5f6; }
+    .credit-text { font-size: 18px; color: #90caf9; margin-top: 15px; font-weight: 500; }
+  </style>
+</head>
+<body>
+
+  <div class="stars" id="starContainer"></div>
+
+  <!-- YOUR LOCAL PERSONAL MUSIC -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="music/love.mp3" type="audio/mpeg">
+    <source src="./music/love.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-btn" id="musicToggleBtn" onclick="toggleMusic()">
+    <span id="musicIcon">🎵</span> <span id="musicText">Music: OFF</span>
+  </button>
+
+  <div class="glass-container">
+
+    <div id="loadingView" class="view-section">
+      <h2 class="main-title">Preparing your surprise... ✨</h2>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+
+    <div id="welcomeView" class="view-section hidden">
+      <h1 class="main-title">Hi ❤️</h1>
+      <div class="gift-box" onclick="goToStep3()">
+        <div class="gift-emoji">🎁</div>
+      </div>
+      <button class="primary-btn" onclick="goToStep3()">Start ✨</button>
+    </div>
+
+    <div id="introView" class="view-section hidden">
+      <h2 class="section-title">A Small Note... 💌</h2>
+      <div class="caption-card">
+        <p id="typewriterIntro" class="caption-text"></p>
+      </div>
+      <button id="introNextBtn" class="primary-btn hidden" onclick="startPhotoJourney()">Continue 💙</button>
+    </div>
+
+    <div id="photoView" class="view-section hidden">
+      <h2 class="section-title">Our Special Moments 📸</h2>
+      <div class="image-frame">
+        <img id="currentImage" src="" alt="Memory Photo" />
+      </div>
+      <div class="caption-card">
+        <p id="currentCaption" class="caption-text"></p>
+      </div>
+      <div class="slider-controls">
+        <button id="prevBtn" class="nav-btn" onclick="changeSlide(-1)">❮ Prev</button>
+        <span id="counter" class="counter-text">1 / 7</span>
+        <button id="nextBtn" class="nav-btn" onclick="handlePhotoNext()">Next ❯</button>
+      </div>
+    </div>
+
+    <div id="memoryView" class="view-section hidden">
+      <h2 class="section-title">Thank You 💖</h2>
+      <p class="subtitle-large">"Thank you for every memory we’ve made together."</p>
+      <button class="primary-btn" onclick="goToLetter()">Read My Heart 💌</button>
+    </div>
+
+    <div id="letterView" class="view-section hidden">
+      <h1 class="letter-header">To My Most Special Girl 💙</h1>
+      <div class="letter-content">
+        <p class="salutation">My Dearest Love,</p>
+        <p>Today isn't just another day. It's a reminder of how lucky I am to have someone as beautiful, caring and precious as you in my life.</p>
+        <p>You are the most special girl I have ever known. Your smile brightens my darkest days, your eyes hold a kind of magic I can't explain, and your heart is more beautiful than words could ever describe.</p>
+        <p>Sometimes I wonder what I did to deserve someone like you. Thank you for loving me, believing in me and staying beside me. I will always be grateful for every little moment we share.</p>
+        <p class="quote-block">
+          To me, you are not just beautiful...<br>
+          <strong>You are breathtaking.</strong><br><br>
+          Not just cute...<br>
+          <strong>You are the definition of beauty.</strong>
+        </p>
+        <p>Every time I look at you, I fall in love all over again.</p>
+        <p>No matter what happens in life, my heart will always choose you.</p>
+        <p class="valediction">Happy Girlfriend's Day, My Princess. 💙</p>
+        <p class="signature">I Love You Forever.</p>
+      </div>
+      <button class="primary-btn" onclick="goToStep7()">Continue ✨</button>
+    </div>
+
+    <div id="endingView" class="view-section hidden">
+      <h2 class="section-title">Wait a second... 🤔</h2>
+      <p class="subtitle-large">This isn’t the end of the gift…</p>
+      <button class="primary-btn glow-btn" onclick="goToFinalSurprise()">One Last Thing ❤️</button>
+    </div>
+
+    <div id="finalMessageView" class="view-section hidden">
+      <h2 class="section-title">Forever & Always 💙</h2>
+      <div class="caption-card">
+        <p id="typewriterFinal" class="caption-text"></p>
+      </div>
+      <button id="finalFinishBtn" class="primary-btn hidden" onclick="goToEndScreen()">Complete Journey ✨</button>
+    </div>
+
+    <div id="endView" class="view-section hidden">
+      <h1 class="main-title">The End. 💖</h1>
+      <p class="credit-text">Made with ❤️ by Ibrahim</p>
+      <button class="nav-btn" style="margin-top: 25px;" onclick="restartAll()">Replay Experience 🔄</button>
+    </div>
+
+  </div>
+
+  <script>
+    // YOUR PERSONAL PHOTOS PATH
+    const memories = [
+      { url: "photos/photo1.jpg", caption: "Every beginning with you became my favorite memory. 💙" },
+      { url: "photos/photo2.jpg", caption: "Your smile is still my safest place. ✨" },
+      { url: "photos/photo3.jpg", caption: "Every picture reminds me how lucky I am. 🥺" },
+      { url: "photos/photo4.jpg", caption: "You make ordinary moments feel magical. 🌸" },
+      { url: "photos/photo5.jpg", caption: "You're the most beautiful chapter of my life. 💖" },
+      { url: "photos/photo6.jpg", caption: "No distance can ever reduce what I feel for you. ❤️" },
+      { url: "photos/photo7.jpg", caption: "Forever grateful that you chose me. I love you. 💙" }
+    ];
+
+    let currentIndex = 0;
+    const bgMusic = document.getElementById("bgMusic");
+    let isMusicPlaying = false;
+
+    function createStars() {
+      const container = document.getElementById("starContainer");
+      for (let i = 0; i < 70; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        const size = Math.random() * 3 + 1;
+        star.style.width = size + "px"; star.style.height = size + "px";
+        star.style.top = Math.random() * 100 + "%"; star.style.left = Math.random() * 100 + "%";
+        star.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        container.appendChild(star);
+      }
+    }
+    createStars();
+
+    function playAudio() {
+      bgMusic.play().then(() => {
+        document.getElementById("musicIcon").innerText = "🎶";
+        document.getElementById("musicText").innerText = "Music: ON";
+        isMusicPlaying = true;
+      }).catch(e => console.log("User interaction required for audio"));
+    }
+
+    function toggleMusic() {
+      if (isMusicPlaying) {
+        bgMusic.pause();
+        document.getElementById("musicIcon").innerText = "🎵";
+        document.getElementById("musicText").innerText = "Music: OFF";
+        isMusicPlaying = false;
+      } else {
+        playAudio();
+      }
+    }
+
+    window.addEventListener("load", () => {
+      const bar = document.getElementById("progressBar");
+      let width = 0;
+      const interval = setInterval(() => {
+        if (width >= 100) {
+          clearInterval(interval);
+          document.getElementById("loadingView").classList.add("hidden");
+          document.getElementById("welcomeView").classList.remove("hidden");
+        } else {
+          width += 2.5;
+          bar.style.width = width + "%";
+        }
+      }, 50);
+    });
+
+    function showSection(sectionId) {
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById(sectionId).classList.remove("hidden");
+    }
+
+    function typeWriter(text, elementId, callback) {
+      let i = 0;
+      const elem = document.getElementById(elementId);
+      elem.innerHTML = "";
+      function type() {
+        if (i < text.length) {
+          elem.innerHTML += text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+          i++;
+          setTimeout(type, 35);
+        } else if (callback) callback();
+      }
+      type();
+    }
+
+    function goToStep3() {
+      playAudio();
+      showSection("introView");
+      typeWriter("Before you continue,\nI just want you to know this was made with love. ❤️", "typewriterIntro", () => {
+        document.getElementById("introNextBtn").classList.remove("hidden");
+      });
+    }
+
+    function startPhotoJourney() {
+      showSection("photoView");
+      updateSlide();
+    }
+
+    function updateSlide() {
+      const imgElem = document.getElementById("currentImage");
+      const captionElem = document.getElementById("currentCaption");
+      const counterElem = document.getElementById("counter");
+
+      imgElem.style.opacity = 0;
+      setTimeout(() => {
+        imgElem.src = memories[currentIndex].url;
+        captionElem.innerText = memories[currentIndex].caption;
+        imgElem.style.opacity = 1;
+      }, 200);
+
+      counterElem.innerText = `${currentIndex + 1} / ${memories.length}`;
+      document.getElementById("prevBtn").disabled = (currentIndex === 0);
+    }
+
+    function changeSlide(direction) {
+      currentIndex += direction;
+      if (currentIndex < 0) currentIndex = 0;
+      if (currentIndex >= memories.length) currentIndex = memories.length - 1;
+      updateSlide();
+    }
+
+    function handlePhotoNext() {
+      if (currentIndex === memories.length - 1) showSection("memoryView");
+      else changeSlide(1);
+    }
+
+    function goToLetter() { showSection("letterView"); }
+    function goToStep7() { showSection("endingView"); }
+
+    function goToFinalSurprise() {
+      showSection("finalMessageView");
+      typeWriter("No matter what happens tomorrow,\nyou’ll always be one of the most beautiful chapters of my life.\n\nThank you for existing. 💙", "typewriterFinal", () => {
+        document.getElementById("finalFinishBtn").classList.remove("hidden");
+      });
+    }
+
+    function goToEndScreen() { showSection("endView"); }
+    function restartAll() {
+      currentIndex = 0;
+      showSection("welcomeView");
+      playAudio();
+    }
+  </script>
+</body>
+</html>
